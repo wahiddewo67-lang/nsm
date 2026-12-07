@@ -1,0 +1,11 @@
+[Unit]
+Description=Suricata Telegram Alert
+After=suricata.service network-online.target
+
+[Service]
+EnvironmentFile=/etc/suricata-telegram.env
+ExecStart=/usr/bin/python3 /opt/alert.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
